@@ -609,6 +609,21 @@ function az_pw_clipboard() {
     -o tsv --query 'value' | "${clipboard_cmd}"
 }
 
+function az_images_list() {
+  local publisher="${1:-Canonical}"
+  local offer="${2:-ubuntu-24_04-lts}"
+  local sku="${3:-server}"
+  local location="${4:-eastus}"
+  local output="${5:-table}"
+  az vm image list \
+    --publisher "${publisher}" \
+    --offer "${offer}" \
+    --sku "${sku}" \
+    --location "${location}" \
+    --all \
+    --output "${output}"
+}
+
 # Sourcing Operating System Specific bash_aliases
 if [ -f ~/.bash_os_aliases ]; then
     # shellcheck source=/dev/null

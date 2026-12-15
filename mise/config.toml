@@ -5,9 +5,6 @@ java = "temurin-25.0.5+100000002.0.LTS"
 kotlin = "2.5.0"
 lua = "5.5.1"
 maven = "3.6.3"
-node = "26.14.0"
-python = "3.13.18"
-ruby = "4.0.10"
 rust = "1.100.1"
 gradle = "9.9.3"
 terraform = "1.15.8"
@@ -26,6 +23,41 @@ uv = "0.13.13"
 krew = "0.5.0"
 "vfox:mise-plugins/vfox-dotnet" = "10.0.302"
 opencode = "2.5.1"
+
+[tools.python]
+version = "3.13.18"
+# Libraries needed in every python version (replaces default-python-packages)
+postinstall = "pip install pynvim click"
+
+[tools.node]
+version = "26.14.0"
+# neovim node provider needed in every node version (replaces default-npm-packages)
+postinstall = "npm install -g neovim"
+
+[tools.ruby]
+version = "4.0.10"
+# neovim ruby provider needed in every ruby version (replaces default-gems)
+postinstall = "gem install neovim"
+
+# Ruby CLI tools (gem backend, replaces default-gems)
+[tools."gem:ruby-lsp"]
+version = "latest"
+
+# Python CLI tools in isolated envs (pypi backend, replaces default-python-packages)
+[tools."pypi:keyring"]
+version = "latest"
+
+[tools."pypi:pre-commit"]
+version = "latest"
+
+[tools."pypi:ruff"]
+version = "latest"
+
+[tools."pypi:yt-dlp"]
+version = "latest"
+
+[tools."pypi:git+https://github.com/ibm/detect-secrets.git"]
+version = "master"
 
 [tools."github:ocaml/opam"]
 version = "2.6.1"

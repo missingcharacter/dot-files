@@ -51,3 +51,8 @@ function aptlistinrepo() {
   grep ^Package \
     /var/lib/apt/lists/"${REPO}"*_Packages | awk '{print $2}' | sort -u
 }
+
+function caffeinateish() {
+  systemd-inhibit --what=idle:sleep:handle-lid-switch --why="Caffeine" \
+    /usr/bin/python3 -c 'import signal; from gi.repository import Gio, GLib; b = Gio.bus_get_sync(Gio.BusType.SESSION, None); b.call_sync("org.freedesktop.ScreenSaver", "/org/freedesktop/ScreenSaver", "org.freedesktop.ScreenSaver", "Inhibit", GLib.Variant("(ss)", ("CLI", "Caffeine")), None, Gio.DBusCallFlags.NONE, -1, None); signal.pause()'
+}

@@ -11,5 +11,27 @@
       "group:all"
     ]
   },
+  "packageRules": [
+    {
+      "description": "Python: patch bumps only, never minor/major",
+      "enabled": false,
+      "matchPackageNames": [
+        "python",
+        "python/cpython",
+        "actions/python-versions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "major"
+      ]
+    },
+    {
+      "description": "Terraform: ignore all updates",
+      "enabled": false,
+      "matchDepNames": [
+        "terraform"
+      ]
+    }
+  ],
   "separateMajorMinor": false
 }
